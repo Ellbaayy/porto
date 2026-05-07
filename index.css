@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-dark-bg text-white font-sans antialiased;
+  }
+
+  ::selection {
+    @apply bg-accent-pink/30 text-white;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-dark-bg;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-accent-pink/30 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-accent-pink/50;
+  }
+}
+
+@layer components {
+  .section-header {
+    @apply flex items-center gap-8 mb-16;
+  }
+
+  .section-number {
+    @apply text-4xl font-bold font-mono text-accent-pink/50;
+  }
+
+  .section-title {
+    @apply text-4xl font-bold;
+  }
+
+  .section-line {
+    @apply flex-1 h-[2px] bg-gradient-to-r from-accent-pink to-transparent shadow-[0_0_20px] shadow-accent-pink;
+  }
+
+  .btn-primary {
+    @apply px-8 py-3 rounded-full font-semibold text-white 
+           bg-gradient-to-r from-accent-pink to-accent-magenta
+           shadow-[0_0_20px_rgba(255,45,149,0.4)]
+           hover:shadow-[0_0_40px_rgba(255,45,149,0.6)]
+           hover:-translate-y-1 transition-all duration-300;
+  }
+
+  .btn-secondary {
+    @apply px-8 py-3 rounded-full font-semibold 
+           text-accent-pink border-2 border-accent-pink
+           shadow-[inset_0_0_20px_rgba(255,45,149,0.1)]
+           hover:bg-accent-pink hover:text-white
+           hover:shadow-[0_0_40px_rgba(255,45,149,0.6)]
+           hover:-translate-y-1 transition-all duration-300;
+  }
+
+  .glass-card {
+    @apply bg-white/[0.03] border border-accent-pink/20 backdrop-blur-lg rounded-2xl;
+  }
+
+  .neon-glow {
+    text-shadow: 0 0 20px rgba(255, 45, 149, 0.5), 0 0 40px rgba(255, 45, 149, 0.3);
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-accent-pink via-accent-magenta to-accent-orange bg-clip-text text-transparent;
+  }
+}
